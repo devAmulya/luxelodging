@@ -34,7 +34,6 @@ CREATE TABLE properties (
     FOREIGN KEY (host_id) REFERENCES users(id) ON DELETE CASCADE,
     INDEX idx_city (city),
     INDEX idx_price (price_per_night),
-    FULLTEXT idx_search (title, description),
     CONSTRAINT chk_price CHECK (price_per_night > 0),
     CONSTRAINT chk_guests CHECK (guests_allowed > 0)
 );
