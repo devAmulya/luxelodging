@@ -8,7 +8,8 @@ const poolConfig = {
   database: process.env.MYSQL_DATABASE,
   waitForConnections: true,
   connectionLimit: 10,
-  queueLimit: 0
+  queueLimit: 0,
+  connectTimeout: 30000, // scale-to-zero databases can be slow on the first connection
 };
 
 // Managed MySQL providers (Aiven, etc.) require SSL/TLS — a local install doesn't.
@@ -18,6 +19,12 @@ if (process.env.MYSQL_SSL_CA) {
   poolConfig.ssl = {
     ca: process.env.MYSQL_SSL_CA,
     rejectUnauthorized: true,
+  };
+} else if (process.env.MYSQL_SSL === 'true') {
+  // Servers signed by a public CA (like TiDB Cloud) work with Node's built-in trust store
+  poolConfig.ssl = { 
+    minVersion: 'TLSv1.2',
+    rejectUnauthorized: true 
   };
 }
 

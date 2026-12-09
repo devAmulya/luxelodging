@@ -97,8 +97,8 @@ const searchProperties = async (filters) => {
   }
 
   if (keyword) {
-    query += ' AND MATCH(p.title, p.description) AGAINST (? IN NATURAL LANGUAGE MODE)';
-    values.push(keyword);
+    query += ' AND (p.title LIKE ? OR p.description LIKE ?)';
+    values.push(`%${keyword}%`, `%${keyword}%`);
   }
 
   // Exclude properties that have ANY booked date within the requested range
