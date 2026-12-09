@@ -1,7 +1,7 @@
 const ai = require('../../config/gemini');
 const { toolDeclarations, executeTool } = require('./agent.tools');
 
-const MODEL = 'gemini-3.1-flash-lite';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 const MAX_TOOL_ROUNDS = 5;
 
 // Computed fresh on every call — a static string would silently go stale
