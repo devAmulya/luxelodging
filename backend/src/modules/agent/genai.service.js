@@ -1,7 +1,7 @@
 const ai = require('../../config/gemini');
 const { getPropertyReviews } = require('../reviews/reviews.service');
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const GEN_MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 
 const generateDescription = async ({ notes, city, country, bedrooms, guestsAllowed }) => {
   const prompt = `You are a professional copywriter for a short-term rental listings platform.
